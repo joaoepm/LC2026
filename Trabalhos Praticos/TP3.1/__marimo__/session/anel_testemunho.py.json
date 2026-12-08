@@ -1,0 +1,640 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.25.0",
+    "script_metadata_hash": "aa99b824926f8ba09bc529ece311fae1"
+  },
+  "cells": [
+    {
+      "id": "setup",
+      "code_hash": "d2ecdba69254e332c1d40dbeab34d329",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Hbol",
+      "code_hash": "f7004be220cd7d59218add1951f0e2f8",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"aneln-regenerafalse-o-sfots-r1-alinea-1\"><code>anel(N, regenera=False)</code> \u2014 o SFOTS (R1, al\u00ednea 1)</h3>\n<span class=\"paragraph\">Uma fun\u00e7\u00e3o que devolve o SFOTS <marimo-tex class=\"arithmatex\">||(\\Sigma = \\langle \\mathsf{X}, \\mathsf{I}, \\mathsf{T}, \\mathsf{E}\\rangle||)</marimo-tex>\ndo anel com <marimo-tex class=\"arithmatex\">||(N||)</marimo-tex> processos. O resultado deve dar acesso a:</span>\n<ul>\n<li>o vetor de vari\u00e1veis de estado <marimo-tex class=\"arithmatex\">||(\\mathsf{X}||)</marimo-tex> e o vetor <marimo-tex class=\"arithmatex\">||(\\mathsf{X}'||)</marimo-tex> dos seus \"clones\";</li>\n<li>os predicados <marimo-tex class=\"arithmatex\">||(\\mathsf{I}(\\mathsf{X})||)</marimo-tex> e <marimo-tex class=\"arithmatex\">||(\\mathsf{E}(\\mathsf{X})||)</marimo-tex>;</li>\n<li>a rela\u00e7\u00e3o de transi\u00e7\u00e3o <marimo-tex class=\"arithmatex\">||(\\mathsf{T}(\\mathsf{X},\\mathsf{X}')||)</marimo-tex>.</li>\n</ul>\n<span class=\"paragraph\">Deve tamb\u00e9m ser poss\u00edvel instanciar estes predicados sobre outras\nc\u00f3pias das vari\u00e1veis (por exemplo <marimo-tex class=\"arithmatex\">||(\\mathsf{X}_0,\\dots,\\mathsf{X}_k||)</marimo-tex>),\nporque o BMC, a <marimo-tex class=\"arithmatex\">||(k||)</marimo-tex>-indu\u00e7\u00e3o e o algoritmo de interpolantes precisam\ndelas. Com <code>regenera=True</code> a rela\u00e7\u00e3o de transi\u00e7\u00e3o inclui a regra\n<strong>regenerar</strong>.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "c99fab9223024f7ca1e63e3ebd02e302",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "62f474fa9f5e404d97d90e8d4f4e61d8",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "sat\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "e8b49626130d4f81abe704683547a166",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "unsat\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "lEQa",
+      "code_hash": "2ba983c87da8fff74ec90fd044f1b9ce",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "sat\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "PKri",
+      "code_hash": "c6ead1c8a7aadf08bda59081c83331ba",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"k_inducaos-k-k-inducao-r2-alinea-2\"><code>k_inducao(S, k)</code> \u2014 <marimo-tex class=\"arithmatex\">||(k||)</marimo-tex>-indu\u00e7\u00e3o (R2, al\u00ednea 2)</h3>\n<span class=\"paragraph\">Devolve o resultado do caso base e do passo indutivo para o SFOTS <code>S</code>.\nQuando o passo indutivo falha, devolve tamb\u00e9m o contra-exemplo, isto \u00e9,\na sequ\u00eancia de <marimo-tex class=\"arithmatex\">||(k+1||)</marimo-tex> estados. O notebook deve mostrar esse\ncontra-exemplo de forma leg\u00edvel e explicar por que n\u00e3o \u00e9 acess\u00edvel a\npartir de <marimo-tex class=\"arithmatex\">||(\\mathsf{I}||)</marimo-tex>.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Xref",
+      "code_hash": "dde362de137913c97029bb1d1cd8b62a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "SFPL",
+      "code_hash": "618958a641fe9daf41381f86f223816e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Caso base: unsat\nPasso indutivo: sat\n\nEstado 0:\n  Processo 0: w=True, c=False, t=True\n  Processo 1: w=False, c=True, t=False\n\nEstado 1:\n  Processo 0: w=False, c=True, t=True\n  Processo 1: w=False, c=True, t=False\n\nO primeiro estado do contraexemplo \u00e9 inicial? False\nN=2, k=1: safe=False\nCaso base: unsat\nPasso indutivo: sat\n\nEstado 0:\n  Processo 0: w=True, c=False, t=True\n  Processo 1: w=True, c=False, t=True\n\nEstado 1:\n  Processo 0: w=True, c=False, t=True\n  Processo 1: w=False, c=True, t=True\n\nEstado 2:\n  Processo 0: w=False, c=True, t=True\n  Processo 1: w=False, c=True, t=True\n\nO primeiro estado do contraexemplo \u00e9 inicial? False\nN=2, k=2: safe=False\nCaso base: unsat\nPasso indutivo: sat\n\nEstado 0:\n  Processo 0: w=True, c=False, t=True\n  Processo 1: w=False, c=False, t=True\n\nEstado 1:\n  Processo 0: w=False, c=True, t=True\n  Processo 1: w=False, c=False, t=True\n\nEstado 2:\n  Processo 0: w=False, c=True, t=True\n  Processo 1: w=True, c=False, t=True\n\nEstado 3:\n  Processo 0: w=False, c=True, t=True\n  Processo 1: w=False, c=True, t=True\n\nO primeiro estado do contraexemplo \u00e9 inicial? False\nN=2, k=3: safe=False\nCaso base: unsat\nPasso indutivo: sat\n\nEstado 0:\n  Processo 0: w=True, c=False, t=True\n  Processo 1: w=False, c=True, t=False\n  Processo 2: w=False, c=False, t=False\n\nEstado 1:\n  Processo 0: w=False, c=True, t=True\n  Processo 1: w=False, c=True, t=False\n  Processo 2: w=False, c=False, t=False\n\nO primeiro estado do contraexemplo \u00e9 inicial? False\nN=3, k=1: safe=False\nCaso base: unsat\nPasso indutivo: sat\n\nEstado 0:\n  Processo 0: w=False, c=False, t=False\n  Processo 1: w=True, c=False, t=True\n  Processo 2: w=True, c=False, t=True\n\nEstado 1:\n  Processo 0: w=False, c=False, t=False\n  Processo 1: w=False, c=True, t=True\n  Processo 2: w=True, c=False, t=True\n\nEstado 2:\n  Processo 0: w=False, c=False, t=False\n  Processo 1: w=False, c=True, t=True\n  Processo 2: w=False, c=True, t=True\n\nO primeiro estado do contraexemplo \u00e9 inicial? False\nN=3, k=2: safe=False\nCaso base: unsat\nPasso indutivo: sat\n\nEstado 0:\n  Processo 0: w=False, c=False, t=False\n  Processo 1: w=False, c=False, t=True\n  Processo 2: w=True, c=False, t=True\n\nEstado 1:\n  Processo 0: w=False, c=False, t=False\n  Processo 1: w=True, c=False, t=True\n  Processo 2: w=True, c=False, t=True\n\nEstado 2:\n  Processo 0: w=False, c=False, t=False\n  Processo 1: w=False, c=True, t=True\n  Processo 2: w=True, c=False, t=True\n\nEstado 3:\n  Processo 0: w=False, c=False, t=False\n  Processo 1: w=False, c=True, t=True\n  Processo 2: w=False, c=True, t=True\n\nO primeiro estado do contraexemplo \u00e9 inicial? False\nN=3, k=3: safe=False\nCaso base: unsat\nPasso indutivo: sat\n\nEstado 0:\n  Processo 0: w=False, c=False, t=False\n  Processo 1: w=False, c=True, t=False\n  Processo 2: w=False, c=False, t=False\n  Processo 3: w=True, c=False, t=True\n\nEstado 1:\n  Processo 0: w=False, c=False, t=False\n  Processo 1: w=False, c=True, t=False\n  Processo 2: w=False, c=False, t=False\n  Processo 3: w=False, c=True, t=True\n\nO primeiro estado do contraexemplo \u00e9 inicial? False\nN=4, k=1: safe=False\nCaso base: unsat\nPasso indutivo: sat\n\nEstado 0:\n  Processo 0: w=False, c=False, t=True\n  Processo 1: w=True, c=False, t=False\n  Processo 2: w=False, c=True, t=False\n  Processo 3: w=False, c=False, t=False\n\nEstado 1:\n  Processo 0: w=False, c=False, t=False\n  Processo 1: w=True, c=False, t=True\n  Processo 2: w=False, c=True, t=False\n  Processo 3: w=False, c=False, t=False\n\nEstado 2:\n  Processo 0: w=False, c=False, t=False\n  Processo 1: w=False, c=True, t=True\n  Processo 2: w=False, c=True, t=False\n  Processo 3: w=False, c=False, t=False\n\nO primeiro estado do contraexemplo \u00e9 inicial? False\nN=4, k=2: safe=False\nCaso base: unsat\nPasso indutivo: sat\n\nEstado 0:\n  Processo 0: w=False, c=False, t=False\n  Processo 1: w=False, c=False, t=True\n  Processo 2: w=True, c=False, t=False\n  Processo 3: w=False, c=True, t=False\n\nEstado 1:\n  Processo 0: w=True, c=False, t=False\n  Processo 1: w=False, c=False, t=True\n  Processo 2: w=True, c=False, t=False\n  Processo 3: w=False, c=True, t=False\n\nEstado 2:\n  Processo 0: w=True, c=False, t=False\n  Processo 1: w=False, c=False, t=False\n  Processo 2: w=True, c=False, t=True\n  Processo 3: w=False, c=True, t=False\n\nEstado 3:\n  Processo 0: w=True, c=False, t=False\n  Processo 1: w=False, c=False, t=False\n  Processo 2: w=False, c=True, t=True\n  Processo 3: w=False, c=True, t=False\n\nO primeiro estado do contraexemplo \u00e9 inicial? False\nN=4, k=3: safe=False\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "c2746744a88c7006cdf0a831cd4c4ec9",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"pdr-e-interpolantes-r3-alinea-3\">PDR e interpolantes (R3, al\u00ednea 3)</h3>\n<ul>\n<li><strong>PDR.</strong> Usa o <code>PDR</code> de <code>pdr_lia.py</code>, sem o reimplementar. Esse c\u00f3digo\n  trabalha com vari\u00e1veis inteiras e com CFAs. Cabe-te construir a\n  tradu\u00e7\u00e3o do teu SFOTS para esse formato e justific\u00e1-la.</li>\n<li><strong>Interpolantes e invariantes.</strong> Uma fun\u00e7\u00e3o <code>itp_mc(S, ...)</code> que\n  implementa o algoritmo da 1\u00aa parte do Cap\u00edtulo 4, incluindo a rotina\n  de procura do majorante. Os interpolantes s\u00e3o calculados com a fun\u00e7\u00e3o\n  <code>interpolate</code> (CHCs/Spacer) da 3\u00aa parte. A fun\u00e7\u00e3o devolve <code>safe</code>,\n  com o invariante, ou <code>unsafe</code>, com o par de \u00edndices <marimo-tex class=\"arithmatex\">||((n,m)||)</marimo-tex> em que a\n  inseguran\u00e7a foi detetada.</li>\n<li><strong>Verifica\u00e7\u00e3o independente.</strong> Uma fun\u00e7\u00e3o <code>e_invariante(S, inv)</code> que\n  verifica, sem recorrer a nenhum dos algoritmos acima, que <code>inv</code> \u00e9 um\n  invariante indutivo que separa <marimo-tex class=\"arithmatex\">||(\\mathsf{I}||)</marimo-tex> de <marimo-tex class=\"arithmatex\">||(\\mathsf{E}||)</marimo-tex>. S\u00e3o tr\u00eas\n  testes de insatisfazibilidade:\n  <marimo-tex class=\"arithmatex\">||(\\mathsf{I}\\land\\neg\\mathsf{inv}||)</marimo-tex>,\n  <marimo-tex class=\"arithmatex\">||(\\mathsf{inv}\\land\\mathsf{T}\\land\\neg\\mathsf{inv}'||)</marimo-tex> e\n  <marimo-tex class=\"arithmatex\">||(\\mathsf{inv}\\land\\mathsf{E}||)</marimo-tex>.</li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "RGSE",
+      "code_hash": "7197cb6a9b6ba50b245cf6b85640d694",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Kclp",
+      "code_hash": "5eab4ff22089510b9243be9c2bf8d5a8",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Resultado: sat\nInvariante: {'system': True, 'do': And(Not(And(1 <= c0, 1 <= c1)),\n    Not(Or(And(w0 == 0,\n               c0 == 0,\n               w1 == 0,\n               c1 == 1,\n               t0 == 1,\n               t1 == 1),\n           And(w1 == 1, t1 == 1, w0 == 1, c0 == 0, t0 == 1))),\n    Not(And(Or(And(w0 == 1,\n                   t0 == 1,\n                   w1 >= 0,\n                   c1 >= 0,\n                   t0 >= 0,\n                   t1 >= 0,\n                   w1 <= 1,\n                   c1 <= 1,\n                   t0 <= 1,\n                   t1 <= 1),\n               And(w0 == 0,\n                   c0 == 0,\n                   t0 == 1,\n                   t0 == 0,\n                   t1 == 1,\n                   c0 == 1,\n                   w1 >= 0,\n                   c1 >= 0,\n                   t0 >= 0,\n                   t1 >= 0,\n                   w1 <= 1,\n                   c1 <= 1,\n                   t0 <= 1,\n                   t1 <= 1),\n               And(w1 == 0,\n                   c1 == 0,\n                   t1 == 1,\n                   t1 == 0,\n                   t0 == 1,\n                   w0 == 0,\n                   c0 == 1,\n                   w1 >= 0,\n                   c1 >= 0,\n                   t0 >= 0,\n                   t1 >= 0,\n                   w1 <= 1,\n                   c1 <= 1,\n                   t0 <= 1,\n                   t1 <= 1),\n               And(w1 == 0,\n                   c1 == 0,\n                   w1 == 1,\n                   w0 == 0,\n                   c0 == 1,\n                   w1 >= 0,\n                   c1 >= 0,\n                   t0 >= 0,\n                   t1 >= 0,\n                   w1 <= 1,\n                   c1 <= 1,\n                   t0 <= 1,\n                   t1 <= 1),\n               And(c1 == 1,\n                   c1 == 0,\n                   t1 == 0,\n                   t0 == 1,\n                   w0 == 0,\n                   c0 == 1,\n                   w1 >= 0,\n                   c1 >= 0,\n                   t0 >= 0,\n                   t1 >= 0,\n                   w1 <= 1,\n                   c1 <= 1,\n                   t0 <= 1,\n                   t1 <= 1),\n               And(w1 == 1,\n                   t1 == 1,\n                   w1 == 0,\n                   c1 == 1,\n                   w0 == 0,\n                   c0 == 1,\n                   w1 >= 0,\n                   c1 >= 0,\n                   t0 >= 0,\n                   t1 >= 0,\n                   w1 <= 1,\n                   c1 <= 1,\n                   t0 <= 1,\n                   t1 <= 1)),\n            c1 >= 1)),\n    Not(Or(And(w1 == 0,\n               c1 == 0,\n               w0 == 0,\n               c0 == 1,\n               t0 == 1,\n               t1 == 1),\n           And(w0 == 1, t0 == 1, w1 == 1, c1 == 0, t1 == 1))),\n    Not(Or(And(w0 == 1,\n               t0 == 1,\n               w0 == 0,\n               w1 == 0,\n               c1 == 1,\n               w0 >= 0,\n               t0 >= 0,\n               t1 >= 0,\n               w0 <= 1,\n               t0 <= 1,\n               t1 <= 1),\n           And(w1 == 0,\n               c1 == 0,\n               t1 == 1,\n               t1 == 0,\n               t0 == 1,\n               c0 == 1,\n               c1 == 1,\n               w0 >= 0,\n               t0 >= 0,\n               t1 >= 0,\n               w0 <= 1,\n               t0 <= 1,\n               t1 <= 1),\n           And(w0 == 0,\n               c0 == 0,\n               t0 == 1,\n               t0 == 0,\n               t1 == 1,\n               w1 == 0,\n               c0 == 1,\n               c1 == 1,\n               w0 >= 0,\n               t0 >= 0,\n               t1 >= 0,\n               w0 <= 1,\n               t0 <= 1,\n               t1 <= 1),\n           And(w0 == 0,\n               c0 == 0,\n               w0 == 1,\n               w1 == 0,\n               c0 == 1,\n               c1 == 1,\n               w0 >= 0,\n               t0 >= 0,\n               t1 >= 0,\n               w0 <= 1,\n               t0 <= 1,\n               t1 <= 1),\n           And(w1 == 1,\n               t1 == 1,\n               c0 == 1,\n               w0 >= 0,\n               t0 >= 0,\n               t1 >= 0,\n               w0 <= 1,\n               t0 <= 1,\n               t1 <= 1))),\n    Not(Or(And(w0 == 0,\n               c0 == 0,\n               w1 == 1,\n               c1 == 1,\n               t0 == 1,\n               t1 == 0),\n           And(w1 == 0,\n               c1 == 0,\n               w0 == 1,\n               c0 == 0,\n               c1 == 1,\n               t0 == 1,\n               t1 == 0),\n           And(w1 == 0,\n               c1 == 0,\n               t1 == 1,\n               w0 == 1,\n               w1 == 1,\n               c0 == 0,\n               c1 == 1))),\n    Not(Or(And(w1 == 1,\n               t1 == 1,\n               w0 == 1,\n               c0 == 0,\n               t0 == 1,\n               t1 == 0),\n           And(w1 == 0,\n               c1 == 0,\n               t1 == 1,\n               w0 == 1,\n               c0 == 0,\n               c1 == 1),\n           And(w0 == 0,\n               c0 == 0,\n               w1 == 0,\n               c1 == 1,\n               t0 == 1,\n               t1 == 0))),\n    Not(Or(And(w0 == 0,\n               c0 == 0,\n               w1 == 1,\n               c1 == 1,\n               t0 == 1,\n               t1 == 1),\n           And(w1 == 0,\n..., 'error': False}\nN\u00famero de passos: 64\nN\u00famero de registos: 71\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "emfo",
+      "code_hash": "23183c01d7cda74fb3d007aafaec89ca",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Hstk",
+      "code_hash": "79f01a5bc998289864e51d3720b52307",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "PDR N=2 seguro: sat | frames: 6 | obriga\u00e7\u00f5es: 64\nInvariante (local do): And(Not(And(1 <= c0, 1 <= c1)),\n    Not(Or(And(w0 == 0,\n               c0 == 0,\n               w1 == 0,\n               c1 == 1,\n               t0 == 1,\n               t1 == 1),\n           And(w1 == 1, t1 == 1, w0 == 1, c0 == 0, t0 == 1))),\n    Not(And(Or(And(w1 == 0,\n                   c1 == 0,\n                   w1 == 1,\n                   w0 == 0,\n                   c0 == 1,\n                   t1 == 1,\n                   w1 >= 0,\n                   c1 >= 0,\n                   t0 >= 0,\n                   w1 <= 1,\n                   c1 <= 1,\n                   t0 <= 1),\n               And(w0 == 1,\n                   t0 == 1,\n                   t1 == 1,\n                   w1 >= 0,\n                   c1 >= 0,\n                   t0 >= 0,\n                   w1 <= 1,\n                   c1 <= 1,\n                   t0 <= 1),\n               And(w1 == 1,\n                   t1 == 1,\n                   w1 == 0,\n                   c1 == 1,\n                   w0 == 0,\n                   c0 == 1,\n                   w1 >= 0,\n                   c1 >= 0,\n                   t0 >= 0,\n                   w1 <= 1,\n                   c1 <= 1,\n                   t0 <= 1),\n               And(w0 == 0,\n                   c0 == 0,\n                   t0 == 1,\n                   t0 == 0,\n                   c0 == 1,\n                   w1 >= 0,\n                   c1 >= 0,\n                   t0 >= 0,\n                   w1 <= 1,\n                   c1 <= 1,\n                   t0 <= 1)),\n            c1 >= 1)),\n    Not(And(Or(And(w1 == 0,\n                   c1 == 0,\n                   t1 == 1,\n                   w0 == 0,\n                   c0 == 1,\n                   w1 >= 0,\n                   c1 >= 0,\n                   w1 <= 1,\n                   c1 <= 1),\n               And(w0 == 1,\n                   t0 == 1,\n                   t1 == 0,\n                   w1 >= 0,\n                   c1 >= 0,\n                   w1 <= 1,\n                   c1 <= 1),\n               And(c1 == 1,\n                   c1 == 0,\n                   w0 == 0,\n                   c0 == 1,\n                   w1 >= 0,\n                   c1 >= 0,\n                   w1 <= 1,\n                   c1 <= 1),\n               And(w1 == 0,\n                   c1 == 0,\n                   w1 == 1,\n                   w0 == 0,\n                   c0 == 1,\n                   t0 == 1,\n                   t1 == 0,\n                   w1 >= 0,\n                   c1 >= 0,\n                   w1 <= 1,\n                   c1 <= 1),\n               And(w1 == 1,\n                   t1 == 1,\n                   w1 == 0,\n                   c1 == 1,\n                   w0 == 0,\n                   c0 == 1,\n                   t0 == 1,\n                   t1 == 0,\n                   w1 >= 0,\n                   c1 >= 0,\n                   w1 <= 1,\n                   c1 <= 1)),\n            c1 >= 1)),\n    Not(Or(And(w1 == 0,\n               c1 == 0,\n               w0 == 0,\n               c0 == 1,\n               t0 == 1,\n               t1 == 1),\n           And(w0 == 1, t0 == 1, w1 == 1, c1 == 0, t1 == 1))),\n    Not(And(Or(And(w1 == 1,\n                   t1 == 1,\n                   w0 >= 0,\n                   c0 >= 0,\n                   t0 >= 0,\n                   t1 >= 0,\n                   w0 <= 1,\n                   c0 <= 1,\n                   t0 <= 1,\n                   t1 <= 1),\n               And(w0 == 0,\n                   c0 == 0,\n                   w0 == 1,\n                   w1 == 0,\n                   c1 == 1,\n                   w0 >= 0,\n                   c0 >= 0,\n                   t0 >= 0,\n                   t1 >= 0,\n                   w0 <= 1,\n                   c0 <= 1,\n                   t0 <= 1,\n                   t1 <= 1),\n               And(w0 == 1,\n                   t0 == 1,\n                   w0 == 0,\n                   c0 == 1,\n                   w1 == 0,\n                   c1 == 1,\n                   w0 >= 0,\n                   c0 >= 0,\n                   t0 >= 0,\n                   t1 >= 0,\n                   w0 <= 1,\n                   c0 <= 1,\n                   t0 <= 1,\n                   t1 <= 1),\n               And(w0 == 0,\n                   c0 == 0,\n                   t0 == 1,\n                   t0 == 0,\n                   t1 == 1,\n                   w1 == 0,\n                   c1 == 1,\n                   w0 >= 0,\n                   c0 >= 0,\n                   t0 >= 0,\n                   t1 >= 0,\n                   w0 <= 1,\n                   c0 <= 1,\n                   t0 <= 1,\n                   t1 <= 1),\n               And(w1 == 0,\n                   c1 == 0,\n                   t1 == 1,\n                   t1 == 0,\n                   t0 == 1,\n                   c1 == 1,\n                   w0 >= 0,\n                   c0 >= 0,\n                   t0 >= 0,\n                   t1 >= 0,\n                   w0 <= 1,\n                   c0 <= 1,\n                   t0 <= 1,\n                   t1 <= 1),\n               And(c0 == 1,\n                   c0 == 0,\n                   t0 == 0,\n                   t1 == 1,\n                   w1 == 0,\n                   c1 == 1,\n                   w0 >= 0,\n                   c0 >= 0,\n                   t0 >= 0,\n                   t1 >= 0,\n                   w0 <= 1,\n                   c0 <= 1,\n                   t0 <= 1,\n                   t1 <= 1)),\n            c0 >= 1)),\n    Not(Or(And(w1 == 0,\n               c1 == 0,\n               w0 == 1,\n               c0 == 1,\n               t0 == 0,\n               t1 == 1),\n           And(w0 == 0,\n               c0 == 0,\n               w1 == 1,\n               c0 == 1,\n               c1 == 0,\n...\ne_invariante: (True, {'I => inv': True, 'inv indutivo': True, 'inv & E unsat': True})\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "nWHF",
+      "code_hash": "8b6204fd878d3354833a1a58c94bf084",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "PDR N=2 com regenera\u00e7\u00e3o: unsat\nCaminho no CFA: ['system', 'do', 'do', 'do', 'do', 'do', 'do', 'error']\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "iLit",
+      "code_hash": "f843ee56ca619adce8927343c728f9c4",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Chat de Ai usada ate aqui: <a href=\"https://chatgpt.com/share/6b18512b-cee0-83eb-8011-87d3e5be0021\" rel=\"noopener noreferrer\" target=\"_blank\">https://chatgpt.com/share/6b18512b-cee0-83eb-8011-87d3e5be0021</a></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ZHCJ",
+      "code_hash": "45853fc99bbd4bea1cccbf2bb86ef897",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ROlb",
+      "code_hash": "47869955eb55111aec2f78b0cdbb68a2",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "qnkX",
+      "code_hash": "8aa6f56517324205c4c8ba82b3c156de",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "TqIu",
+      "code_hash": "65461e1481d2616caae008806c3e6da9",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Vxnm",
+      "code_hash": "a459237abd62e574a252ba7285222be6",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "DnEU",
+      "code_hash": "f1378c196e6e281d0ada4d6975302a65",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "[qe] resultado: safe | pares (n,m): [(0, 0), (1, 0), (1, 1)]\n   invariante: Or(And(w1_0,\n       Not(w0_0),\n       Not(c0_0),\n       t0_0,\n       Not(c1_0),\n       Not(t1_0)),\n   And(w1_0, w0_0, Not(c0_0), Not(t0_0), Not(c1_0), t1_0),\n   And(Not(c0_0),\n       Not(t0_0),\n       t1_0,\n       Not(w0_0),\n       w1_0,\n       Not(c1_0)),\n   And(w0_0, Not(c0_0), t0_0, w1_0, Not(c1_0), Not(t1_0)),\n   And(w0_0,\n       Not(c0_0),\n       Not(t0_0),\n       Not(w1_0),\n       Not(c1_0),\n       t1_0),\n   And(w1_0, w0_0, Not(c0_0), t0_0, Not(c1_0), Not(t1_0)),\n   And(w1_0,\n       Not(w0_0),\n       Not(c0_0),\n       Not(t0_0),\n       Not(c1_0),\n       t1_0),\n   And(Not(c1_0),\n       Not(t1_0),\n       t0_0,\n       Not(w0_0),\n       Not(c0_0),\n       Not(w1_0)),\n   And(w0_0, Not(c0_0), Not(t0_0), w1_0, Not(c1_0), t1_0),\n   And(Not(t0_0),\n       t1_0,\n       Not(w0_0),\n       Not(c0_0),\n       w1_0,\n       Not(c1_0)),\n   And(Not(w1_0),\n       c1_0,\n       Not(w0_0),\n       Not(c0_0),\n       Not(t0_0),\n       t1_0),\n   And(Not(w0_0), c0_0, t0_0, w1_0, Not(c1_0), Not(t1_0)),\n   And(Not(w1_0), c1_0, w0_0, Not(c0_0), Not(t0_0), t1_0),\n   And(Not(t1_0),\n       t0_0,\n       Not(w0_0),\n       Not(c0_0),\n       Not(w1_0),\n       Not(c1_0)),\n   And(Not(c0_0),\n       Not(t0_0),\n       t1_0,\n       Not(w0_0),\n       Not(w1_0),\n       Not(c1_0)),\n   And(w0_0, Not(c0_0), Not(t0_0), Not(w1_0), c1_0, t1_0),\n   And(w0_0,\n       Not(c0_0),\n       t0_0,\n       Not(w1_0),\n       Not(c1_0),\n       Not(t1_0)),\n   And(Not(t1_0),\n       t0_0,\n       w0_0,\n       Not(c0_0),\n       Not(w1_0),\n       Not(c1_0)),\n   And(Not(t0_0),\n       t1_0,\n       Not(w0_0),\n       Not(c0_0),\n       Not(w1_0),\n       Not(c1_0)),\n   And(w1_0, Not(w0_0), c0_0, t0_0, Not(c1_0), Not(t1_0)),\n   And(Not(w0_0),\n       c0_0,\n       t0_0,\n       Not(w1_0),\n       Not(c1_0),\n       Not(t1_0)))\n   e_invariante: (True, {'I => inv': True, 'inv indutivo': True, 'inv & E unsat': True})\n[spacer] resultado: safe | pares (n,m): [(0, 0), (1, 0), (1, 1)]\n   invariante: Or(And(Or(w0_0, Not(c1_0), Not(w1_0), t0_0),\n       Or(Not(t1_0),\n          w0_0,\n          Not(c1_0),\n          Not(w1_0),\n          Not(t0_0),\n          c0_0),\n       Or(Not(t1_0), w0_0, Not(t0_0), c1_0, c0_0),\n       Or(Not(t1_0), Not(w0_0), Not(t0_0), c1_0, c0_0),\n       Or(w0_0, Not(c1_0), Not(c0_0), t1_0),\n       Or(w0_0, Not(c1_0), t1_0, Not(t0_0), c0_0),\n       Or(w0_0, Not(c1_0), t1_0, t0_0, c0_0),\n       Or(w0_0, t1_0, t0_0, w1_0, c1_0, c0_0),\n       Or(w0_0, t1_0, t0_0, c1_0, c0_0),\n       Or(w0_0, Not(c0_0), t1_0, t0_0, c1_0),\n       Or(w0_0, Not(c0_0), Not(w1_0), Not(t0_0), c1_0),\n       Or(w0_0, Not(w1_0), Not(t0_0), c1_0, c0_0),\n       Or(w0_0, t0_0, w1_0, c1_0, c0_0),\n       Or(w0_0, Not(c1_0), t0_0, c0_0),\n       Or(Not(t1_0), w0_0, Not(c1_0), Not(t0_0), c0_0),\n       Or(w0_0, Not(c0_0), t0_0, w1_0, c1_0),\n       Or(w0_0, Not(c0_0), Not(w1_0), t0_0, c1_0),\n       Or(w0_0, Not(c1_0), t0_0),\n       Or(Not(t1_0), w0_0, Not(c1_0)),\n       Or(Not(t1_0), w0_0, Not(c0_0), w1_0, Not(t0_0), c1_0),\n       Or(t1_0, t0_0, w1_0, c1_0, c0_0),\n       Or(Not(w0_0), t1_0, Not(w1_0), t0_0, c1_0, c0_0),\n       Or(Not(t1_0), Not(w0_0), Not(w1_0), t0_0, c1_0, c0_0),\n       Or(Not(w0_0), Not(c0_0), t1_0, t0_0, w1_0, c1_0),\n       Or(Not(w0_0), Not(c0_0), t1_0, Not(w1_0), t0_0, c1_0),\n       Or(Not(w0_0), Not(c0_0), t0_0, w1_0, c1_0),\n       Or(Not(t1_0),\n          Not(w0_0),\n          Not(c0_0),\n          Not(w1_0),\n          t0_0,\n          c1_0),\n       Or(Not(c1_0), t1_0, t0_0, c0_0),\n       Or(Not(c1_0), Not(w0_0), t0_0, c0_0),\n       Or(Not(c1_0), Not(w0_0), Not(c0_0), t0_0),\n       Or(Not(t1_0),\n          Not(c1_0),\n          Not(w0_0),\n          Not(c0_0),\n          Not(t0_0)),\n       Or(Not(c1_0), Not(w0_0), Not(c0_0), t1_0, Not(t0_0)),\n       Or(Not(w0_0), Not(c0_0), w1_0, Not(t0_0), c1_0),\n       Or(Not(w0_0), Not(c0_0), Not(w1_0), Not(t0_0), c1_0),\n       Or(Not(w0_0), w1_0, Not(t0_0), c1_0, c0_0),\n       Or(Not(c1_0), Not(w0_0), t1_0, w1_0, Not(t0_0), c0_0),\n       Or(Not(c1_0), Not(w0_0), Not(w1_0), Not(t0_0)),\n       Or(Not(t1_0),\n          Not(c1_0),\n          Not(w0_0),\n          w1_0,\n          Not(t0_0),\n          c0_0)),\n   And(Or(Not(w0_0), t1_0, t0_0, w1_0, c1_0),\n       Or(Not(w0_0), t1_0, Not(w1_0), t0_0, c1_0, c0_0),\n       Or(w0_0, t1_0, t0_0, w1_0, c0_0),\n       Or(w0_0, Not(c1_0), t1_0, Not(w1_0), t0_0, c0_0),\n       Or(Not(c1_0), Not(w0_0), t1_0, Not(w1_0), t0_0),\n       Or(w0_0, t1_0, t0_0, c1_0, c0_0),\n       Or(w0_0, Not(c0_0), t1_0, t0_0, c1_0),\n       Or(w0_0, Not(c0_0), t0_0, c1_0),\n       Or(Not(t1_0),\n          w0_0,\n          Not(c0_0),\n          Not(w1_0),\n          Not(t0_0),\n          c1_0),\n       Or(Not(t1_0), w0_0, Not(t0_0), c1_0, c0_0),\n       Or(w0_0, t1_0, t0_0, w1_0),\n       Or(w0_0, Not(c0_0), t1_0, Not(w1_0), t0_0),\n       Or(w0_0, Not(c1_0), t1_0, w1_0, Not(t0_0), c0_0),\n       Or(w0_0, Not(c1_0), t1_0, Not(w1_0), Not(t0_0), c0_0),\n       Or(Not(t1_0),\n          w0_0,\n          Not(c1_0),\n          Not(w1_0),\n          Not(t0_0),\n          c0_0),\n       Or(Not(t1_0), w0_0, Not(c1_0), Not(t0_0), c0_0),\n       Or(Not(t1_0), w0_0, Not(c0_0), w1_0, Not(t0_0), c1_0),\n       Or(Not(t1_0),\n          w0_0,\n          Not(c1_0),\n          Not(c0_0),\n          w1_0,\n          Not(t0_0)),\n       Or(Not(t1_0),\n          w0_0,\n          Not(c1_0),\n          Not(c0_0),\n          Not(w1_0),\n          Not(t0_0)),\n       Or(w0_0, Not(c1_0), Not(c0_0), t1_0, w1_0, Not(t0_0)),\n       Or(w0_0,\n          Not(c1_0),\n          Not(c0_0),\n          t1_0,\n          Not(w1_0),\n          Not(t0_0)),\n       Or(w0_0, Not(c1_0), Not(w1_0), t0_0),\n       Or(w0_0, Not(c1_0), Not(c0_0), t0_0),\n       Or(Not(c1_0), t1_0, t0_0, w1_0),\n       Or(Not(c1_0), Not(w0_0), t0_0, c0_0),\n       Or(Not(c0_0), t1_0, t0_0),\n       Or(Not(w0_0), Not(c0_0), t0_0, c1_0),\n       Or(Not(c1_0), Not(w0_0), Not(c0_0), Not(w1_0), t0_0),\n       Or(Not(c1_0), Not(w0_0), Not(c0_0), t0_0),\n       Or(Not(t1_0), Not(w0_0), w1_0, Not(t0_0), c1_0),\n       Or(Not(t1_0), Not(w0_0), Not(t0_0), c1_0),\n       Or(Not(c1_0), Not(w0_0), t1_0, Not(t0_0)),\n       Or(Not(t1_0),\n          Not(c1_0),\n          Not(w0_0),\n          Not(w1_0),\n          Not(t0_0)),\n       Or(Not(t1_0), Not(c1_0), Not(w0_0), Not(t0_0), c0_0),\n       Or(Not(w0_0), Not(c0_0), t1_0, w1_0, Not(t0_0)),\n       Or(Not(w0_0), Not(c0_0), t1_0, Not(w1_0), Not(t0_0)),\n       Or(Not(t1_0),\n          Not(c1_0),\n          Not(w0_0),\n          Not(c0_0),\n          Not(t0_0))),\n   And(Not(w1_0),\n       Not(t0_0),\n       Not(c0_0),\n       Not(c1_0),\n       t1_0,\n       Not(w0_0)),\n   And(Or(Not(c0_0), t0_0, w1_0),\n       Or(w0_0, Not(c0_0), t0_0, w1_0),\n       Or(w0_0, t1_0, t0_0, w1_0, c1_0),\n       Or(w0_0, t1_0, t0_0, w1_0),\n       Or(t1_0, t0_0, w1_0, c1_0),\n       Or(Not(c1_0), Not(w0_0), t1_0, t0_0, w1_0),\n       Or(w0_0, t1_0, t0_0, c1_0, c0_0),\n       Or(w0_0, Not(c1_0), t1_0, Not(w1_0), t0_0),\n       Or(w0_0, Not(c1_0), Not(w1_0), t0_0),\n       Or(w0_0, Not(c0_0), t1_0, t0_0, c1_0),\n       Or(w0_0, Not(c0_0), t0_0, c1_0),\n       Or(Not(w0_0), t1_0, Not(w1_0), t0_0, c1_0, c0_0),\n       Or(Not(c1_0), Not(w0_0), t1_0, Not(w1_0), t0_0, c0_0),\n       Or(Not(t1_0), Not(c1_0), Not(w0_0), Not(w1_0), t0_0),\n       Or(Not(w0_0), Not(c0_0), t1_0, t0_0, c1_0),\n       Or(Not(w0_0), Not(c0_0), t0_0, c1_0),\n       Or(Not(c1_0), Not(c0_0), t1_0, Not(w1_0), t0_0),\n       Or(Not(t1_0), w0_0, w1_0, Not(t0_0), c1_0, c0_0),\n       Or(w0_0, Not(c1_0), t1_0, Not(t0_0), c0_0),\n       Or(Not(t1_0), w0_0, Not(c1_0), Not(t0_0), c0_0),\n       Or(Not(t1_0), w1_0, Not(t0_0), c1_0, c0_0),\n       Or(Not(c1_0), t1_0, w1_0, Not(t0_0), c0_0),\n       Or(Not(t1_0), Not(c1_0), Not(w0_0), Not(t0_0), c0_0),\n       Or(Not(t1_0), Not(c0_0), w1_0, Not(t0_0), c1_0),\n       Or(Not(c1_0), Not(c0_0), t1_0, w1_0, Not(t0_0)),\n       Or(Not(t1_0),\n          w0_0,\n          Not(c1_0),\n          Not(c0_0),\n          w1_0,\n          Not(t0_0)),\n       Or(Not(w0_0), Not(c0_0), w1_0, Not(t0_0), c1_0),\n       Or(Not(t1_0),\n          Not(c1_0),\n          Not(w0_0),\n          Not(c0_0),\n          Not(t0_0)),\n       Or(Not(t1_0), w0_0, Not(w1_0), Not(t0_0), c1_0, c0_0),\n       Or(Not(t1_0),\n          Not(w0_0),\n          Not(w1_0),\n          Not(t0_0),\n          c1_0,\n          c0_0),\n       Or(Not(c1_0), t1_0, Not(w1_0), Not(t0_0), c0_0),\n       Or(Not(t1_0),\n          w0_0,\n          Not(c0_0),\n          Not(w1_0),\n          Not(t0_0),\n          c1_0),\n       Or(w0_0,\n          Not(c1_0),\n          Not(c0_0),\n          t1_0,\n          Not(w1_0),\n          Not(t0_0)),\n       Or(Not(t1_0),\n          w0_0,\n          Not(c1_0),\n          Not(c0_0),\n          Not(w1_0),\n          Not(t0_0)),\n       Or(Not(w0_0),\n          Not(c0_0),\n          t1_0,\n          Not(w1_0),\n...\n   e_invariante: (True, {'I => inv': True, 'inv indutivo': True, 'inv & E unsat': True})\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "ulZA",
+      "code_hash": "45a12cd6219adf57597e47818838d458",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ecfG",
+      "code_hash": "bf526882b3903d21f964fa85ae05ad8f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Pvdt",
+      "code_hash": "7bffd13150ec799cd8bcf64ad5063728",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ZBYS",
+      "code_hash": "25d766281723877faaccfd51bb7206b7",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Interpolante: Not(y <= 5)\nA implica I: True\nI e B s\u00e3o incompat\u00edveis: True\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "aLJB",
+      "code_hash": "23faa4b1584d9d62fff8997266093b5d",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "A e U s\u00e3o incompat\u00edveis: True\nInterpolante: Or(And(Not(u_1_c0),\n       u_1_w1,\n       u_1_t0,\n       Not(u_1_c1),\n       Not(u_1_t1),\n       Not(u_1_w0)),\n   And(Not(u_1_c0),\n       Not(u_1_w1),\n       Not(u_1_t0),\n       Not(u_1_c1),\n       u_1_t1,\n       Not(u_1_w0)),\n   And(Not(u_1_c0),\n       Not(u_1_w1),\n       u_1_t0,\n       Not(u_1_c1),\n       Not(u_1_t1),\n       u_1_w0))\nA implica I: True\nI e U s\u00e3o incompat\u00edveis: True\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "nHfw",
+      "code_hash": "b3d231f4388066f548fbcea506e0a1dd",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "xXTn",
+      "code_hash": "6e4905303bea9f0ecc8ecf0d25d91922",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Resultado: safe\nInvariante: Or(And(Not(c0_0),\n       w1_0,\n       t0_0,\n       Not(c1_0),\n       Not(t1_0),\n       Not(w0_0)),\n   And(Or(Not(c1_0), t1_0, Not(w1_0), Not(t0_0)),\n       Or(Not(t1_0),\n          Not(c1_0),\n          Not(w0_0),\n          Not(w1_0),\n          Not(t0_0)),\n       Or(Not(t1_0), Not(w0_0), Not(w1_0), Not(t0_0), c1_0),\n       Or(Not(t1_0), Not(w0_0), w1_0, Not(t0_0), c1_0),\n       Or(w0_0, t1_0, t0_0, w1_0, c1_0, c0_0),\n       Or(w0_0, Not(c0_0), t1_0, t0_0, w1_0, c1_0),\n       Or(w0_0, Not(c1_0), t1_0, t0_0, w1_0, c0_0),\n       Or(w0_0, Not(c1_0), Not(c0_0), t1_0, t0_0, w1_0),\n       Or(Not(w0_0), t1_0, t0_0, w1_0, c1_0),\n       Or(w0_0, t1_0, t0_0, c1_0, c0_0),\n       Or(w0_0, Not(c0_0), t1_0, t0_0, c1_0),\n       Or(Not(w0_0), t1_0, Not(w1_0), t0_0, c1_0),\n       Or(Not(c1_0), Not(w0_0), t1_0, t0_0, w1_0),\n       Or(Not(c1_0), Not(w0_0), t1_0, Not(w1_0), t0_0),\n       Or(w0_0, Not(c0_0), t0_0, w1_0, c1_0),\n       Or(Not(t1_0), w0_0, Not(c0_0), t0_0, c1_0),\n       Or(Not(w0_0), Not(c0_0), t0_0, w1_0, c1_0),\n       Or(Not(w0_0), Not(c0_0), t0_0, c1_0),\n       Or(w0_0, Not(c1_0), t1_0, Not(w1_0), c0_0),\n       Or(w0_0, Not(c1_0), Not(c0_0), t1_0, Not(w1_0), t0_0),\n       Or(Not(w0_0), Not(c0_0), w1_0, Not(t0_0), c1_0),\n       Or(Not(w0_0), Not(c0_0), Not(w1_0), Not(t0_0), c1_0),\n       Or(Not(c1_0), Not(w0_0), t1_0, w1_0, Not(t0_0)),\n       Or(w0_0, Not(c1_0), t1_0, w1_0, Not(t0_0), c0_0),\n       Or(w0_0, Not(c1_0), Not(c0_0), t1_0, w1_0, Not(t0_0)),\n       Or(w0_0,\n          Not(c1_0),\n          Not(c0_0),\n          t1_0,\n          Not(w1_0),\n          Not(t0_0)),\n       Or(Not(t1_0), w0_0, w1_0, Not(t0_0), c1_0, c0_0),\n       Or(Not(t1_0), w0_0, Not(c0_0), w1_0, Not(t0_0), c1_0),\n       Or(Not(t1_0), w0_0, Not(w1_0), Not(t0_0), c1_0, c0_0),\n       Or(Not(t1_0),\n          w0_0,\n          Not(c0_0),\n          Not(w1_0),\n          Not(t0_0),\n          c1_0),\n       Or(w0_0, Not(c1_0), Not(c0_0), t0_0, w1_0),\n       Or(w0_0, Not(c1_0), Not(w1_0), c0_0),\n       Or(w0_0, Not(c1_0), Not(c0_0), Not(w1_0), t0_0),\n       Or(Not(c1_0), Not(w0_0), Not(c0_0), t0_0),\n       Or(Not(c1_0), Not(w0_0), Not(w1_0), t0_0),\n       Or(w0_0, Not(c1_0), Not(t0_0), c0_0),\n       Or(Not(t1_0),\n          w0_0,\n          Not(c1_0),\n          Not(c0_0),\n          w1_0,\n          Not(t0_0)),\n       Or(Not(t1_0), w0_0, Not(c1_0), Not(c0_0), Not(w1_0)),\n       Or(Not(t1_0), Not(c1_0), Not(w0_0), w1_0, Not(t0_0))),\n   And(Not(c0_0),\n       Not(w1_0),\n       Not(t0_0),\n       Not(c1_0),\n       t1_0,\n       Not(w0_0)),\n   And(Not(c0_0),\n       Not(w1_0),\n       t0_0,\n       Not(c1_0),\n       Not(t1_0),\n       w0_0),\n   And(Or(w0_0, t1_0, t0_0, w1_0, c1_0),\n       Or(w0_0, Not(c0_0), t1_0, Not(w1_0), t0_0),\n       Or(Not(w0_0), Not(c0_0), t1_0, t0_0, w1_0, c1_0),\n       Or(Not(c1_0), Not(w0_0), Not(c0_0), t1_0, t0_0, w1_0),\n       Or(Not(c1_0), Not(w0_0), Not(c0_0), t1_0, w1_0),\n       Or(Not(c1_0), Not(w0_0), Not(c0_0), t1_0, Not(w1_0)),\n       Or(Not(w0_0), Not(c0_0), t1_0, Not(w1_0), Not(t0_0)),\n       Or(Not(w0_0), Not(c0_0), t1_0, Not(w1_0), t0_0),\n       Or(Not(w0_0), t1_0, Not(w1_0), t0_0, c1_0),\n       Or(w0_0, t1_0, Not(w1_0), t0_0, c0_0),\n       Or(Not(w0_0), t1_0, t0_0, w1_0, c1_0),\n       Or(Not(c1_0), Not(w0_0), t1_0, t0_0, w1_0),\n       Or(Not(c1_0), Not(w0_0), t1_0, w1_0, Not(t0_0)),\n       Or(w0_0, Not(c1_0), t1_0, w1_0, c0_0),\n       Or(w0_0, Not(c1_0), t1_0, w1_0, Not(t0_0)),\n       Or(w0_0, Not(c1_0), t1_0, t0_0, w1_0),\n       Or(w0_0, Not(c1_0), Not(c0_0), t0_0, w1_0),\n       Or(Not(t1_0), w0_0, Not(c0_0), t0_0, w1_0, c1_0),\n       Or(Not(t1_0), w0_0, w1_0, Not(t0_0), c1_0, c0_0),\n       Or(Not(t1_0), w0_0, w1_0, Not(t0_0), c1_0),\n       Or(Not(t1_0),\n          Not(w0_0),\n          Not(c0_0),\n          w1_0,\n          Not(t0_0),\n          c1_0),\n       Or(Not(t1_0), Not(w0_0), w1_0, Not(t0_0), c1_0),\n       Or(Not(t1_0), Not(w0_0), Not(w1_0), Not(t0_0), c1_0),\n       Or(Not(t1_0), w0_0, Not(w1_0), Not(t0_0), c0_0),\n       Or(Not(t1_0), w0_0, Not(w1_0), Not(t0_0), c1_0),\n       Or(Not(t1_0), w0_0, Not(c0_0), Not(w1_0), t0_0),\n       Or(w0_0, Not(c1_0), w1_0, Not(t0_0), c0_0),\n       Or(Not(t1_0),\n          w0_0,\n          Not(c1_0),\n          Not(c0_0),\n          w1_0,\n          Not(t0_0)),\n       Or(Not(t1_0), Not(c1_0), Not(w0_0), w1_0, Not(t0_0)),\n       Or(Not(t1_0), Not(c1_0), Not(w0_0), t0_0, w1_0),\n       Or(Not(t1_0), Not(c1_0), Not(w0_0), Not(w1_0)),\n       Or(w0_0, Not(c1_0), Not(w1_0), c0_0),\n       Or(Not(c1_0), Not(w0_0), t1_0, Not(w1_0), t0_0),\n       Or(Not(w0_0), Not(c0_0), t1_0, w1_0, c1_0),\n       Or(w0_0, Not(c1_0), t1_0, Not(w1_0), Not(t0_0)),\n       Or(Not(c1_0), Not(w0_0), t1_0, Not(w1_0), Not(t0_0)),\n       Or(Not(t1_0), Not(w0_0), Not(c0_0), w1_0, c1_0),\n       Or(Not(t1_0), Not(w0_0), Not(c0_0), Not(w1_0), t0_0),\n       Or(Not(t1_0), w0_0, Not(c1_0), Not(w1_0), Not(t0_0))),\n   And(Or(Not(w0_0), Not(c0_0), Not(t0_0), c1_0),\n       Or(Not(w0_0), Not(c0_0), t1_0, t0_0, c1_0),\n       Or(Not(c0_0), t1_0, t0_0, c1_0),\n       Or(Not(c0_0), t0_0, c1_0),\n       Or(Not(t1_0), Not(c0_0), Not(t0_0), c1_0),\n       Or(Not(c0_0), Not(w1_0), Not(t0_0), c1_0),\n       Or(w0_0, t1_0, t0_0, w1_0, c1_0),\n       Or(w0_0, t1_0, t0_0, c1_0),\n       Or(w0_0, t0_0, w1_0, c1_0),\n       Or(Not(t1_0), w0_0, w1_0, Not(t0_0), c1_0),\n       Or(Not(t1_0), w0_0, Not(t0_0), c1_0),\n       Or(w0_0, Not(c1_0), Not(w1_0), t0_0),\n       Or(w0_0, Not(c1_0), t0_0, w1_0),\n       Or(Not(t1_0), w0_0, Not(c1_0), w1_0, Not(t0_0)),\n       Or(Not(t1_0), w0_0, Not(c1_0), Not(w1_0), Not(t0_0)),\n       Or(w0_0, Not(c1_0), t1_0, w1_0, Not(t0_0), c0_0),\n       Or(Not(c1_0), Not(c0_0), t1_0, w1_0, Not(t0_0)),\n       Or(w0_0, Not(c1_0), Not(w1_0), Not(t0_0), c0_0),\n       Or(Not(c1_0), Not(c0_0), Not(w1_0), Not(t0_0)),\n       Or(w0_0, t1_0, Not(w1_0), Not(t0_0), c1_0, c0_0),\n       Or(Not(w0_0), t1_0, w1_0, Not(t0_0), c1_0, c0_0),\n       Or(Not(t1_0), w1_0, Not(t0_0), c1_0),\n       Or(t1_0, t0_0, w1_0, c1_0),\n       Or(Not(w0_0), t1_0, t0_0, c1_0),\n       Or(Not(t1_0), Not(w0_0), Not(w1_0), t0_0, c1_0),\n       Or(Not(t1_0), Not(w0_0), Not(w1_0), Not(t0_0), c1_0),\n       Or(Not(w0_0), t1_0, t0_0, w1_0),\n       Or(Not(w0_0), t1_0, Not(w1_0), t0_0),\n       Or(Not(c1_0), Not(w0_0), t0_0, w1_0),\n       Or(Not(c1_0), Not(w0_0), Not(w1_0), t0_0),\n       Or(Not(c1_0), Not(w0_0), t1_0, w1_0, Not(t0_0), c0_0),\n       Or(Not(t1_0), Not(c1_0), Not(w0_0), w1_0, Not(t0_0)),\n       Or(Not(c1_0), t1_0, Not(w1_0), Not(t0_0), c0_0),\n       Or(Not(t1_0), Not(c1_0), Not(w1_0), Not(t0_0))))\nInforma\u00e7\u00e3o: {'pares': [(0, 0), (1, 0), (1, 1)]}\nPares (n,m): [(0, 0), (1, 0), (1, 1)]\nN\u00famero de pares: 3\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "AjVT",
+      "code_hash": "44e54ffbfb2b75cc428fcb3a5cea7f37",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"bmcs-k-traco-de-erro-r4-alinea-4\"><code>bmc(S, K)</code> \u2014 tra\u00e7o de erro (R4, al\u00ednea 4)</h3>\n<span class=\"paragraph\">Devolve o tra\u00e7o mais curto, de comprimento <marimo-tex class=\"arithmatex\">||(\\le K||)</marimo-tex>, de um estado inicial\nat\u00e9 um estado de erro, ou <code>None</code> se n\u00e3o existir. O tra\u00e7o deve ser\napresentado indicando, em cada passo, <strong>qual a regra</strong> e <strong>qual o\nprocesso</strong> que se moveram.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "pHFh",
+      "code_hash": "71403abb465d831e8cbbbd150250eda3",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "NCOB",
+      "code_hash": "abeae832194a4096effa2af759b19d93",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "aqbW",
+      "code_hash": "050ebe656372fedf9cf3d91505595572",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Nenhum contraexemplo encontrado at\u00e9 10 transi\u00e7\u00f5es.\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "TRpd",
+      "code_hash": "50c4dca256cb88c1fedf5ae1179a37ae",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Nenhum contraexemplo encontrado at\u00e9 30 transi\u00e7\u00f5es.\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "TXez",
+      "code_hash": "cb917c0615acfb938a26b22f5b1dbfd4",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Contraexemplo encontrado com 5 transi\u00e7\u00f5es.\n\nEstado 0:\n  w0 = False\n  c0 = False\n  t0 = True\n  w1 = False\n  c1 = False\n  t1 = False\n\nEstado 1:\n  w0 = True\n  c0 = False\n  t0 = True\n  w1 = False\n  c1 = False\n  t1 = False\n\nEstado 2:\n  w0 = True\n  c0 = False\n  t0 = True\n  w1 = True\n  c1 = False\n  t1 = False\n\nEstado 3:\n  w0 = True\n  c0 = False\n  t0 = True\n  w1 = True\n  c1 = False\n  t1 = True\n\nEstado 4:\n  w0 = False\n  c0 = True\n  t0 = True\n  w1 = True\n  c1 = False\n  t1 = True\n\nEstado 5:\n  w0 = False\n  c0 = True\n  t0 = True\n  w1 = False\n  c1 = True\n  t1 = True\n\nRegras executadas:\n  Passo 0: Pedir, processo 0\n  Passo 1: Pedir, processo 1\n  Passo 2: Regenerar, processo 1\n  Passo 3: Entrar, processo 0\n  Passo 4: Entrar, processo 1\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "dNNg",
+      "code_hash": "2eb88410f2376322d0670486cb87f927",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"comparacao-r5-alinea-5\">Compara\u00e7\u00e3o (R5, al\u00ednea 5)</h3>\n<span class=\"paragraph\">Uma tabela, com <marimo-tex class=\"arithmatex\">||(N = 2, 3, 4, \\dots||)</marimo-tex>, que regista para cada algoritmo:</span>\n<ul>\n<li>o resultado;</li>\n<li>o tempo de execu\u00e7\u00e3o;</li>\n<li>o n\u00famero de itera\u00e7\u00f5es (frames do PDR, pares <marimo-tex class=\"arithmatex\">||((n,m)||)</marimo-tex> do algoritmo de\n  interpolantes);</li>\n<li>a dimens\u00e3o do invariante (por exemplo, o n\u00famero de lemas ou de\n  cl\u00e1usulas).</li>\n</ul>\n<span class=\"paragraph\">A tabela inclui a vers\u00e3o segura e a variante com regenera\u00e7\u00e3o.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "yCnT",
+      "code_hash": "c6f3daaf61ab1e19a31cf39f2fbbd33c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "wlCL",
+      "code_hash": "2b7b48e2b68e1e464d0206619777110f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "kqZH",
+      "code_hash": "b3a18a43dba2d04596afeda67a6e1f5c",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "interruption",
+          "evalue": "This cell was interrupted and needs to be re-run",
+          "traceback": []
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "\n===== N=2 | Regenera\u00e7\u00e3o=False =====\nA executar PDR...\nPDR: sat | 15.2796 s\nA executar IMC...\nIMC: safe | 1.1577 s\n\n===== N=2 | Regenera\u00e7\u00e3o=True =====\nA executar PDR...\nPDR: unsat | 27.9898 s\nA executar IMC...\nIMC: unsafe | 1.5902 s\n\n===== N=3 | Regenera\u00e7\u00e3o=False =====\nA executar PDR...\nPDR: unknown | 68.6337 s\nA executar IMC...\nIMC: safe | 3.879 s\n\n===== N=3 | Regenera\u00e7\u00e3o=True =====\nA executar PDR...\nPDR: unknown | 52.2415 s\nA executar IMC...\nIMC: unsafe | 2.414 s\n\n===== N=4 | Regenera\u00e7\u00e3o=False =====\nA executar PDR...\nPDR: unknown | 55.2985 s\nA executar IMC...\n",
+          "mimetype": "text/plain"
+        },
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"C:\\Users\\Utilizador\\AppData\\Local\\Temp\\marimo_6004\\__marimo__cell_kqZH_.py\"</span>, line <span class=\"m\">44</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"n\">resultado</span> <span class=\"o\">=</span> <span class=\"n\">executar_itp_mc</span><span class=\"p\">(</span><span class=\"n\">N</span><span class=\"p\">,</span> <span class=\"n\">regenera</span><span class=\"p\">)</span>\n  File <span class=\"nb\">\"C:\\Users\\Utilizador\\AppData\\Local\\Temp\\marimo_6004\\__marimo__cell_wlCL_.py\"</span>, line <span class=\"m\">6</span>, in <span class=\"n\">executar_itp_mc</span>\n<span class=\"w\">    </span><span class=\"n\">resultado</span><span class=\"p\">,</span> <span class=\"n\">invariante</span><span class=\"p\">,</span> <span class=\"n\">info</span> <span class=\"o\">=</span> <span class=\"n\">itp_mc</span><span class=\"p\">(</span><span class=\"n\">S</span><span class=\"p\">)</span>\n<span class=\"w\">                                  </span><span class=\"pm\">~~~~~~^^^</span>\n  File <span class=\"nb\">\"C:\\Users\\Utilizador\\AppData\\Local\\Temp\\marimo_6004\\__marimo__cell_nHfw_.py\"</span>, line <span class=\"m\">26</span>, in <span class=\"n\">itp_mc</span>\n<span class=\"w\">    </span><span class=\"n\">Sm</span> <span class=\"o\">=</span> <span class=\"n\">find_majorant</span><span class=\"p\">(</span><span class=\"n\">S</span><span class=\"p\">,</span> <span class=\"n\">C</span><span class=\"p\">,</span> <span class=\"n\">n</span><span class=\"p\">,</span> <span class=\"n\">m</span><span class=\"p\">,</span> <span class=\"n\">interp</span><span class=\"p\">,</span> <span class=\"n\">max_maj</span><span class=\"p\">)</span>\n  File <span class=\"nb\">\"C:\\Users\\Utilizador\\AppData\\Local\\Temp\\marimo_6004\\__marimo__cell_ROlb_.py\"</span>, line <span class=\"m\">9</span>, in <span class=\"n\">find_majorant</span>\n<span class=\"w\">    </span><span class=\"n\">Cs</span> <span class=\"o\">=</span> <span class=\"n\">interp</span><span class=\"p\">(</span><span class=\"n\">A</span><span class=\"p\">,</span> <span class=\"n\">U</span><span class=\"p\">)</span>\n  File <span class=\"nb\">\"C:\\Users\\Utilizador\\AppData\\Local\\Temp\\marimo_6004\\__marimo__cell_Pvdt_.py\"</span>, line <span class=\"m\">9</span>, in <span class=\"n\">interpolate</span>\n<span class=\"w\">    </span><span class=\"k\">if</span> <span class=\"n\">s</span><span class=\"o\">.</span><span class=\"n\">check</span><span class=\"p\">()</span> <span class=\"o\">!=</span> <span class=\"n\">z3</span><span class=\"o\">.</span><span class=\"n\">sat</span><span class=\"p\">:</span>\n<span class=\"w\">       </span><span class=\"pm\">~~~~~~~^^</span>\n  File <span class=\"nb\">\"C:\\Users\\Utilizador\\Documents\\Universidade\\Logica Computacional\\.venv\\Lib\\site-packages\\z3\\z3.py\"</span>, line <span class=\"m\">7174</span>, in <span class=\"n\">check</span>\n<span class=\"w\">    </span><span class=\"n\">r</span> <span class=\"o\">=</span> <span class=\"n\">Z3_solver_check_assumptions</span><span class=\"p\">(</span><span class=\"bp\">self</span><span class=\"o\">.</span><span class=\"n\">ctx</span><span class=\"o\">.</span><span class=\"n\">ref</span><span class=\"p\">(),</span> <span class=\"bp\">self</span><span class=\"o\">.</span><span class=\"n\">solver</span><span class=\"p\">,</span> <span class=\"n\">num</span><span class=\"p\">,</span> <span class=\"n\">_assumptions</span><span class=\"p\">)</span>\n  File <span class=\"nb\">\"C:\\Users\\Utilizador\\Documents\\Universidade\\Logica Computacional\\.venv\\Lib\\site-packages\\z3\\z3core.py\"</span>, line <span class=\"m\">4235</span>, in <span class=\"n\">Z3_solver_check_assumptions</span>\n<span class=\"w\">    </span><span class=\"n\">r</span> <span class=\"o\">=</span> <span class=\"n\">_elems</span><span class=\"o\">.</span><span class=\"n\">f</span><span class=\"p\">(</span><span class=\"n\">a0</span><span class=\"p\">,</span> <span class=\"n\">a1</span><span class=\"p\">,</span> <span class=\"n\">a2</span><span class=\"p\">,</span> <span class=\"n\">a3</span><span class=\"p\">)</span>\n  File <span class=\"nb\">\"C:\\Users\\Utilizador\\Documents\\Universidade\\Logica Computacional\\.venv\\Lib\\site-packages\\marimo\\_runtime\\handlers.py\"</span>, line <span class=\"m\">72</span>, in <span class=\"n\">interrupt_handler</span>\n<span class=\"w\">    </span><span class=\"k\">raise</span> <span class=\"n\">MarimoInterrupt</span>\n<span class=\"gr\">KeyboardInterrupt</span>\n</pre></div>\n</span>",
+          "mimetype": "application/vnd.marimo+traceback"
+        }
+      ]
+    },
+    {
+      "id": "wAgl",
+      "code_hash": "083c3633ca4668437745c42342afd7e4",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "interruption",
+          "evalue": "This cell was interrupted and needs to be re-run",
+          "traceback": []
+        }
+      ],
+      "console": []
+    }
+  ]
+}

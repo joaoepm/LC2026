@@ -1,0 +1,247 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.25.0",
+    "script_metadata_hash": "f9d560ac82dec0d576f30904a2e467b9"
+  },
+  "cells": [
+    {
+      "id": "Hbol",
+      "code_hash": "1d0db38904205bec4d6f6f6a1f6cec3e",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "53fab9273b913d767a060c015246289f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"tp3-ex-1-exclusao-mutua-num-anel-com-testemunho\">TP3 \u2014 Ex. 1: Exclus\u00e3o m\u00fatua num anel com testemunho</h1>\n<span class=\"paragraph\">Notebook marimo. Requer <code>z3-solver</code> e o ficheiro <code>CHCs.py</code> na mesma pasta\n(usamos apenas o <code>solve_horn</code>). Executar com <code>marimo edit tp3_anel_marimo.py</code>.</span>\n<span class=\"paragraph\"><strong>Conven\u00e7\u00e3o de estado.</strong> Cada processo <marimo-tex class=\"arithmatex\">||(i||)</marimo-tex> tem <marimo-tex class=\"arithmatex\">||(w_i||)</marimo-tex> (\u00e0 espera), <marimo-tex class=\"arithmatex\">||(c_i||)</marimo-tex> (sec\u00e7\u00e3o\ncr\u00edtica) e <marimo-tex class=\"arithmatex\">||(t_i||)</marimo-tex> (testemunho). Nos tra\u00e7os escreve-se <code>P0:wct</code>, onde uma letra\nausente aparece como <code>-</code>.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "03cb383e5dc9fa55c3f68ed78b5e2967",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "506a2d0e924b03dbb444d0806bb0e6fd",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"r1-o-sfots-aneln-regenera\">R1 \u2014 O SFOTS <code>anel(N, regenera)</code></h2>\n<span class=\"paragraph\">Um <code>Estado</code> \u00e9 um conjunto de tr\u00eas listas de booleanos Z3. Cada c\u00f3pia\n(<marimo-tex class=\"arithmatex\">||(\\mathsf{X}||)</marimo-tex>, <marimo-tex class=\"arithmatex\">||(\\mathsf{X}'||)</marimo-tex>, <marimo-tex class=\"arithmatex\">||(\\mathsf{X}_0,\\dots,\\mathsf{X}_k||)</marimo-tex>) \u00e9 um <code>Estado</code> com\nvari\u00e1veis frescas. <code>I</code>, <code>E</code> e <code>T</code> s\u00e3o m\u00e9todos que se instanciam sobre as c\u00f3pias\npedidas. <code>regras()</code> devolve cada regra com nome e processo, o que permite legendar\nos tra\u00e7os do BMC. A regra <em>frame</em> mant\u00e9m as vari\u00e1veis que a regra n\u00e3o menciona.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "lEQa",
+      "code_hash": "6daead2483f2543619358c9f4aae23e4",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "PKri",
+      "code_hash": "6c9cd4313de10f5346480d50a7fbeef6",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "Xref",
+      "code_hash": "c3088ae63060f70f4ede1062c2c06c9c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"r2-k_inducaos-k\">R2 \u2014 <code>k_inducao(S, k)</code></h2>\n<ul>\n<li><strong>Base:</strong> nenhum estado de erro nos estados <marimo-tex class=\"arithmatex\">||(0..k||)</marimo-tex> de um tra\u00e7o que parte de <marimo-tex class=\"arithmatex\">||(\\mathsf{I}||)</marimo-tex>.</li>\n<li><strong>Passo:</strong> <marimo-tex class=\"arithmatex\">||(k+1||)</marimo-tex> estados consecutivos, os <marimo-tex class=\"arithmatex\">||(k||)</marimo-tex> primeiros sem erro e o \u00faltimo com erro.\n  Se for satisfaz\u00edvel, o modelo \u00e9 o contra-exemplo ao passo indutivo.</li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "SFPL",
+      "code_hash": "f769cc0a13d08ece37d796da8d2dbee1",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "b7f3b3b31afaa04aed2b2d7a6f23436c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"r4-bmcs-k\">R4 \u2014 <code>bmc(S, K)</code></h2>\n<span class=\"paragraph\">Procura por comprimento crescente, por isso o primeiro tra\u00e7o encontrado \u00e9 o mais curto.\nPara cada passo avalia-se no modelo qual das regras (processo inclu\u00eddo) se verifica.\n<code>valida_traco</code> confirma de forma independente que o tra\u00e7o come\u00e7a em <marimo-tex class=\"arithmatex\">||(\\mathsf{I}||)</marimo-tex>, que cada\npasso satisfaz <marimo-tex class=\"arithmatex\">||(\\mathsf{T}||)</marimo-tex> e que acaba em <marimo-tex class=\"arithmatex\">||(\\mathsf{E}||)</marimo-tex>.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "RGSE",
+      "code_hash": "e8b7ec79e8488cfab999718463e0d838",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "Kclp",
+      "code_hash": "08e0656ebf32076de894ff8787f052d3",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"referencia-independente-bfs-e-e_invariante\">Refer\u00eancia independente (BFS) e <code>e_invariante</code></h2>\n<span class=\"paragraph\"><code>bfs</code> explora exaustivamente os estados acess\u00edveis em Python puro (sem Z3), e serve de\nrefer\u00eancia para <marimo-tex class=\"arithmatex\">||(N||)</marimo-tex> pequeno. <code>e_invariante</code> faz os tr\u00eas testes de insatisfazibilidade:\n<marimo-tex class=\"arithmatex\">||(\\mathsf{I}\\land\\neg\\mathsf{inv}||)</marimo-tex>, <marimo-tex class=\"arithmatex\">||(\\mathsf{inv}\\land\\mathsf{T}\\land\\neg\\mathsf{inv}'||)</marimo-tex> e\n<marimo-tex class=\"arithmatex\">||(\\mathsf{inv}\\land\\mathsf{E}||)</marimo-tex>.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "emfo",
+      "code_hash": "357357de019d2300cb6071f3664708dd",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "Hstk",
+      "code_hash": "44dcd69a56314d001a1ee0d31eecc413",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "nWHF",
+      "code_hash": "186385ee259b0187d788c637c89b9a63",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"r3-interpolantes-via-chcs-e-itp_mc\">R3 \u2014 Interpolantes via CHCs e <code>itp_mc</code></h2>\n<span class=\"paragraph\">O interpolante de <marimo-tex class=\"arithmatex\">||((A,B)||)</marimo-tex> \u00e9 um predicado <marimo-tex class=\"arithmatex\">||(\\mathit{Itp}||)</marimo-tex> sobre as vari\u00e1veis partilhadas com\n<marimo-tex class=\"arithmatex\">||(A\\to\\mathit{Itp}||)</marimo-tex> e <marimo-tex class=\"arithmatex\">||(\\mathit{Itp}\\land B\\to\\bot||)</marimo-tex>; \u00e9 resolvido com o Spacer (<code>solve_horn</code>).\nA <code>interpolate</code> do <code>CHCs.py</code> n\u00e3o serve tal como est\u00e1 (chama <code>solve_horn(left,right)</code> com\nargumentos errados e <code>free_arith_vars</code> est\u00e1 vazia), por isso <code>interpola</code> \u00e9 reescrita aqui.</span>\n<span class=\"paragraph\"><strong><code>itp_mc</code></strong> (McMillan). Para cada <marimo-tex class=\"arithmatex\">||(m||)</marimo-tex>: <marimo-tex class=\"arithmatex\">||(R_0=\\mathsf{I}||)</marimo-tex>, <marimo-tex class=\"arithmatex\">||(A=R(X_0)\\land T(X_0,X_1)||)</marimo-tex>,\n<marimo-tex class=\"arithmatex\">||(B=T^m(X_1..X_{1+m})\\land\\bigvee_j E(X_j)||)</marimo-tex>.</span>\n<ul>\n<li><marimo-tex class=\"arithmatex\">||(A\\land B||)</marimo-tex> satisfaz\u00edvel com <marimo-tex class=\"arithmatex\">||(R=\\mathsf{I}||)</marimo-tex> (<marimo-tex class=\"arithmatex\">||(n=0||)</marimo-tex>) \u2192 <code>unsafe</code> (contra-exemplo real).</li>\n<li>Satisfaz\u00edvel com <marimo-tex class=\"arithmatex\">||(R\\ne \\mathsf{I}||)</marimo-tex> \u2192 falso alarme, aumenta-se <marimo-tex class=\"arithmatex\">||(m||)</marimo-tex>.</li>\n<li>Insatisfaz\u00edvel \u2192 <marimo-tex class=\"arithmatex\">||(S=\\mathrm{itp}(A,B)||)</marimo-tex>. Se <marimo-tex class=\"arithmatex\">||(S\\to R||)</marimo-tex> h\u00e1 ponto fixo e <marimo-tex class=\"arithmatex\">||(R||)</marimo-tex> \u00e9 o invariante;\n  sen\u00e3o <marimo-tex class=\"arithmatex\">||(R\\leftarrow R\\lor S||)</marimo-tex>.</li>\n</ul>\n<span class=\"paragraph\">O par <marimo-tex class=\"arithmatex\">||((n,m)||)</marimo-tex> reportado \u00e9: <marimo-tex class=\"arithmatex\">||(n||)</marimo-tex> = itera\u00e7\u00e3o do majorante, <marimo-tex class=\"arithmatex\">||(m||)</marimo-tex> = comprimento do sufixo.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "iLit",
+      "code_hash": "e9e15cd37abb9a8b3196c06718a0a4ae",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "ZHCJ",
+      "code_hash": "c58952fd9be468806ed554fd5c7232e7",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"pdr-pdr_liapy-traducao-para-inteiros\">PDR (<code>pdr_lia.py</code>) \u2014 tradu\u00e7\u00e3o para inteiros</h2>\n<span class=\"paragraph\">O <code>pdr_lia.py</code> n\u00e3o est\u00e1 neste projeto, por isso s\u00f3 se fornece a <strong>tradu\u00e7\u00e3o</strong>: cada\nbooleano <marimo-tex class=\"arithmatex\">||(b||)</marimo-tex> passa a um inteiro <marimo-tex class=\"arithmatex\">||(x_b\\in\\{0,1\\}||)</marimo-tex> e as ocorr\u00eancias de <marimo-tex class=\"arithmatex\">||(b||)</marimo-tex> passam a\n<marimo-tex class=\"arithmatex\">||(x_b=1||)</marimo-tex>. As restri\u00e7\u00f5es de dom\u00ednio est\u00e3o em <strong>todos</strong> os ramos <marimo-tex class=\"arithmatex\">||(\\tau||)</marimo-tex> (pr\u00e9 e p\u00f3s-estado).\nO CFA tem um s\u00f3 local de trabalho: <code>system \u2192 do</code> (<marimo-tex class=\"arithmatex\">||(\\mathsf{I}||)</marimo-tex>), <code>do \u2192 do</code> (ramos de\n<marimo-tex class=\"arithmatex\">||(\\mathsf{T}||)</marimo-tex>) e <code>do \u2192 error</code> (<marimo-tex class=\"arithmatex\">||(\\mathsf{E}||)</marimo-tex>). Falta ligar <code>para_inteiros(S)</code> ao <code>PDR</code>.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ROlb",
+      "code_hash": "351cd151b5a8330aa8ee6be4989f9674",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "qnkX",
+      "code_hash": "2c66e7d4483e53e8b5a9f87e3730ebd1",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"bonus-invariante-a-mao\">B\u00f3nus \u2014 invariante \u00e0 m\u00e3o</h2>\n<span class=\"paragraph\"><marimo-tex class=\"arithmatex\">||(\\mathsf{inv}\\;\\equiv\\;\\text{exatamente um }t_i\\;\\land\\;\\bigwedge_i (c_i\\to t_i)||)</marimo-tex>:\nh\u00e1 um s\u00f3 testemunho e quem est\u00e1 na sec\u00e7\u00e3o cr\u00edtica tem-no. Dois processos na sec\u00e7\u00e3o\ncr\u00edtica exigiriam dois testemunhos.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "TqIu",
+      "code_hash": "2be399217254279380161e2b94b0f850",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "Vxnm",
+      "code_hash": "cf4b2e9cf05d14cbdca1a8ac471adf6c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><hr />\n<h1 id=\"experiencias\">Experi\u00eancias</h1></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "DnEU",
+      "code_hash": "a73f9fdf86cec64a35b1574d83529bc2",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "ulZA",
+      "code_hash": "5c3f8195a4a16f624070eea957cd5f43",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "ecfG",
+      "code_hash": "82339f2d3bc031dfe8d1245e74e0ce4f",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "Pvdt",
+      "code_hash": "c9279d1c9424133aa6c4b5b90a5d726e",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "ZBYS",
+      "code_hash": "ed32ab7827dfffdddec3a9f7f19fa423",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "aLJB",
+      "code_hash": "1701d8790d280ff8827b4717661842da",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"r5-validacao-e-comparacao\">R5 \u2014 Valida\u00e7\u00e3o e compara\u00e7\u00e3o</h2>\n<span class=\"paragraph\">Carregar no bot\u00e3o corre <code>itp_mc</code> e <code>spacer_inv</code> para <marimo-tex class=\"arithmatex\">||(N=2..N_{\\max}||)</marimo-tex> nas duas variantes.\nVerifica-se que todo o invariante passa em <code>e_invariante</code>, que a resposta coincide com a\nBFS (para <marimo-tex class=\"arithmatex\">||(N\\le 3||)</marimo-tex>) e que os algoritmos concordam entre si. Falta acrescentar a linha do PDR\nquando ligado ao <code>pdr_lia.py</code>.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nHfw",
+      "code_hash": "21b4b4e667d8072ede608ae8f90a5f14",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "xXTn",
+      "code_hash": "5e2a2e2852d8416c4961540b89018f59",
+      "outputs": [],
+      "console": []
+    }
+  ]
+}
