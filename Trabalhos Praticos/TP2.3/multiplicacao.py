@@ -48,11 +48,11 @@ def _():
         Solver,
         TEST,
         UGT,
-        ULE,
         ULT,
         ZeroExt,
         n,
         sat,
+        unsat,
     )
 
 
@@ -267,58 +267,79 @@ def _(mo):
 
 
 @app.cell
-def _(And, Not, Solver, sat):
-    def induction_always(declare, init, trans, inv):
+def _(And, Not, Or, Solver, sat, unsat):
+    def kinduction_always(declare, init, trans, inv, k):
+        solver = Solver()
 
-        state = declare(0)
-        state_next = declare(1)
+        states = [declare(i) for i in range(k)]
 
-        # Caso base
-        solver_base = Solver()
-        solver_base.add(
-            And(init(state), Not(inv(state)))
+        base = [init(states[0])]
+
+        for i in range(k - 1):
+            base.append(trans(states[i], states[i + 1]))
+
+        caso_base = And(
+            *base,
+            Or([Not(inv(s)) for s in states])
         )
 
-        resultado_base = solver_base.check()
+        solver.add(caso_base)
+        resultado_base = solver.check()
 
         if resultado_base == sat:
             print("Falha no caso base")
-            print(solver_base.model())
+            print(solver.model())
+            return False
+
+        if resultado_base != unsat:
+            print("Não foi possível concluir o caso base:", resultado_base)
             return False
 
         # Passo indutivo
-        solver_passo = Solver()
-        solver_passo.add(
-            And(
-                inv(state),
-                trans(state, state_next),
-                Not(inv(state_next))
-            )
-        )
+        solver.reset()
 
-        resultado_passo = solver_passo.check()
+        states = [declare(i) for i in range(k + 1)]
+
+        inductive = [
+            inv(states[i]) for i in range(k)
+        ]
+
+        for i in range(k):
+            inductive.append(trans(states[i], states[i + 1]))
+
+        # Procurar um estado seguinte onde inv falha
+        inductive.append(Not(inv(states[k])))
+
+        passo_indutivo = And(*inductive)
+
+        solver.add(passo_indutivo)
+        resultado_passo = solver.check()
 
         if resultado_passo == sat:
             print("Falha no passo indutivo")
-            print(solver_passo.model())
+            print(solver.model())
             return False
 
-        print("Propriedade verificada com sucesso")
+        if resultado_passo != unsat:
+            print("Não foi possível concluir o passo indutivo:", resultado_passo)
+            return False
+
+        print("Propriedade verificada com sucesso por", k, "-indução")
         return True
 
-    return (induction_always,)
+    return (kinduction_always,)
 
 
 @app.cell
-def _(declare, induction_always, init, trans):
+def _(declare, init, kinduction_always, trans):
     def inv(state):
         return (
             state["x"] * state["y"] + state["z"]
             == state["a"] * state["b"]
         )
 
-    resultado_invariante = induction_always(
-        declare, init, trans, inv
+    resultado_invariante = kinduction_always(
+        declare, init, trans, inv, 10
     )
     return
 
@@ -364,35 +385,17 @@ def _(And, BitVecVal, ULT, init, n):
 
 
 @app.cell
-def _(And, BitVecVal, ERROR, ULE, ULT, ZeroExt, n):
+def _(ERROR):
     def inv_seguro(state):
-        return And(
-            # Limites dos inputs
-            ULT(state["a"], BitVecVal(2 ** (n // 2), n)),
-            ULT(state["b"], BitVecVal(2 ** (n // 2), n)),
-
-            # Propriedade funcional
-            state["x"] * state["y"] + state["z"]
-            == state["a"] * state["b"],
-
-            # Limite superior do resultado
-            ULE(
-                ZeroExt(n, state["x"]) * ZeroExt(n, state["y"])
-                + ZeroExt(n, state["z"]),
-                BitVecVal((2 ** (n // 2) - 1) ** 2, 2 * n),
-            ),
-
-            # Segurança
-            state["pc"] != ERROR,
-        )
+        return state["pc"] != ERROR
 
     return (inv_seguro,)
 
 
 @app.cell
-def _(declare, induction_always, init_seguro, inv_seguro, trans):
-    resultado_invariante_seguro = induction_always(
-        declare, init_seguro, trans, inv_seguro
+def _(declare, init_seguro, inv_seguro, kinduction_always, trans):
+    resultado_invariante_seguro = kinduction_always(
+        declare, init_seguro, trans, inv_seguro, 10
     )
     return
 
