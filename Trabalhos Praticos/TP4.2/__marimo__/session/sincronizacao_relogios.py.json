@@ -1,0 +1,397 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.25.0",
+    "script_metadata_hash": "d24f608e222beb7610be52a33951bcf9"
+  },
+  "cells": [
+    {
+      "id": "setup",
+      "code_hash": "ed5fa3c1b2d5ab6c297caca0f9dba80c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Hbol",
+      "code_hash": "554b5f114b6512ac12b9d24d2fcd708f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"componentes-e-composicao-r1-alineas-1-e-2\">Componentes e composi\u00e7\u00e3o (R1, al\u00edneas 1 e 2)</h3>\n<ul>\n<li>Uma fun\u00e7\u00e3o por componente (<code>mestre</code>, <code>canal</code>, <code>sensor(i)</code>) que, dados\n  os estados <marimo-tex class=\"arithmatex\">||(\\mathsf{X}||)</marimo-tex> e <marimo-tex class=\"arithmatex\">||(\\mathsf{X}'||)</marimo-tex>, devolve um dicion\u00e1rio\n  <strong>r\u00f3tulo \u2192 rela\u00e7\u00e3o de transi\u00e7\u00e3o local</strong>.</li>\n<li>Uma fun\u00e7\u00e3o <code>compoe(componentes)</code> que constr\u00f3i a rela\u00e7\u00e3o de transi\u00e7\u00e3o\n  global: para cada r\u00f3tulo, a conjun\u00e7\u00e3o das rela\u00e7\u00f5es dos componentes que\n  o t\u00eam no alfabeto, e a preserva\u00e7\u00e3o das vari\u00e1veis dos restantes.</li>\n<li>Uma fun\u00e7\u00e3o <code>cria_sistema(P)</code> que devolve\n  <marimo-tex class=\"arithmatex\">||(\\langle \\mathsf{X}, \\mathsf{I}, \\mathsf{T}\\rangle||)</marimo-tex> para os par\u00e2metros\n  <code>P</code>, com acesso \u00e0s c\u00f3pias <marimo-tex class=\"arithmatex\">||(\\mathsf{X}_0,\\dots,\\mathsf{X}_k||)</marimo-tex>.</li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "0e6c580a598acd3e383eb0c61952c2eb",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "884a8f806b7d4fb536f6801a42b914a3",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "cd6d9c4e0822648e8c440c99110ef834",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "\n========== 1. ESTADO INICIAL ==========\n[PASSOU] Estado inicial v\u00e1lido: SAT\n\n========== 2. TRANSI\u00c7\u00c3O ENVIA ==========\n[PASSOU] Envio v\u00e1lido: SAT\n[PASSOU] Envio antes de P: UNSAT\n[PASSOU] Envio com canal ocupado: UNSAT\n\n========== 3. TRANSI\u00c7\u00c3O ENTREGA ==========\n[PASSOU] Entrega: sensor 1 recebe e sensor 2 perde: SAT\n[PASSOU] Entrega: ambos recebem: SAT\n[PASSOU] Entrega: ambos perdem: SAT\n[PASSOU] Entrega antes de dmin: UNSAT\n[PASSOU] Entrega com canal livre: UNSAT\n\n========== 4. TRANSI\u00c7\u00c3O TEMPO ==========\n[PASSOU] Tempo: avan\u00e7o simult\u00e2neo dos componentes: SAT\n[PASSOU] Tempo: temporizador constante com canal livre: SAT\n[PASSOU] Tempo ultrapassa P: UNSAT\n[PASSOU] Tempo ultrapassa dmax: UNSAT\n[PASSOU] Tempo com tau igual a zero: UNSAT\n\n========== 5. DERIVA DOS SENSORES ==========\n[PASSOU] Deriva positiva e negativa nos limites: SAT\n[PASSOU] Deriva superior ao limite: UNSAT\n\n========== 6. CONTADOR DE PERDAS ==========\n[PASSOU] K perdas: passagem para DESSINC e recupera\u00e7\u00e3o simult\u00e2nea: SAT\n[PASSOU] Dom\u00ednio impede SINC com K perdas: UNSAT\n[PASSOU] Dom\u00ednio impede DESSINC com menos de K perdas: UNSAT\n\n========== 7. PRESERVA\u00c7\u00c3O DOS COMPONENTES ==========\n[PASSOU] Envia n\u00e3o altera os sensores: UNSAT\n[PASSOU] Entrega n\u00e3o altera o mestre: UNSAT\n\n========== RESULTADO FINAL R1 ==========\nTotal de testes: 21\nPassaram:        21\nFalharam:        0\n\n[SUCESSO] Todos os testes da R1 passaram.\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "lEQa",
+      "code_hash": "34b63bf23bad432e062f0e68fc44100c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"bmcs-prop-k-verificacao-limitada-r2-alineas-3-e-7\"><code>bmc(S, prop, K)</code> \u2014 verifica\u00e7\u00e3o limitada (R2, al\u00edneas 3 e 7)</h3>\n<span class=\"paragraph\">Devolve o primeiro <marimo-tex class=\"arithmatex\">||(k \\le K||)</marimo-tex> em que existe um tra\u00e7o que viola <code>prop</code>,\ncom esse tra\u00e7o, ou <code>None</code>. O tra\u00e7o deve indicar, em cada passo, o\nr\u00f3tulo (com <marimo-tex class=\"arithmatex\">||(\\tau||)</marimo-tex> nas transi\u00e7\u00f5es <code>tempo</code> e, nas <code>entrega</code>, quem\nrecebeu e quem perdeu) e os valores de <marimo-tex class=\"arithmatex\">||(x||)</marimo-tex>, <marimo-tex class=\"arithmatex\">||(y||)</marimo-tex>, <marimo-tex class=\"arithmatex\">||(c_i||)</marimo-tex> e <marimo-tex class=\"arithmatex\">||(f_i||)</marimo-tex>.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "PKri",
+      "code_hash": "45c25161f827b79841be239fe28dedeb",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Xref",
+      "code_hash": "41e3763cb2fbd9b4837f71cf5598841e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "========== R2 - DELTA = 0.5 ==========\n=================================================================\nCONTRAEXEMPLO ENCONTRADO NA PROFUNDIDADE 4\n=================================================================\n\nESTADO 0\n---------------------------------------------\nTransi\u00e7\u00e3o: inicial\nTempo global: 0.000000\n\nMESTRE / CANAL\nx = 0.000000\ny = 0.000000\nModo canal = 0\n\nSENSOR 1\nc1 = 0.000000\ne1 = 0.000000\nf1 = 0\nModo = 0\n\nSENSOR 2\nc2 = 0.000000\ne2 = 0.000000\nf2 = 0\nModo = 0\n\nCOMPARA\u00c7\u00c3O DOS REL\u00d3GIOS\n|c1 - c2| = 0.000000\n\nESTADO 1\n---------------------------------------------\nTransi\u00e7\u00e3o: tempo\nTau: 10.000000\nTempo global: 10.000000\n\nMESTRE / CANAL\nx = 10.000000\ny = 0.000000\nModo canal = 0\n\nSENSOR 1\nc1 = 9.900000\ne1 = -0.100000\nf1 = 0\nModo = 0\n\nSENSOR 2\nc2 = 10.100000\ne2 = 0.100000\nf2 = 0\nModo = 0\n\nCOMPARA\u00c7\u00c3O DOS REL\u00d3GIOS\n|c1 - c2| = 0.200000\n\nESTADO 2\n---------------------------------------------\nTransi\u00e7\u00e3o: envia\nTempo global: 10.000000\n\nMESTRE / CANAL\nx = 0.000000\ny = 0.000000\nModo canal = 1\n\nSENSOR 1\nc1 = 9.900000\ne1 = -0.100000\nf1 = 0\nModo = 0\n\nSENSOR 2\nc2 = 10.100000\ne2 = 0.100000\nf2 = 0\nModo = 0\n\nCOMPARA\u00c7\u00c3O DOS REL\u00d3GIOS\n|c1 - c2| = 0.200000\n\nESTADO 3\n---------------------------------------------\nTransi\u00e7\u00e3o: tempo\nTau: 0.500000\nTempo global: 10.500000\n\nMESTRE / CANAL\nx = 0.500000\ny = 0.500000\nModo canal = 1\n\nSENSOR 1\nc1 = 10.401250\ne1 = -0.098750\nf1 = 0\nModo = 0\n\nSENSOR 2\nc2 = 10.601250\ne2 = 0.101250\nf2 = 0\nModo = 0\n\nCOMPARA\u00c7\u00c3O DOS REL\u00d3GIOS\n|c1 - c2| = 0.200000\n\nESTADO 4\n---------------------------------------------\nTransi\u00e7\u00e3o: entrega\nSensor 1: recebeu\nSensor 2: perdeu\nTempo global: 10.500000\n\nMESTRE / CANAL\nx = 0.500000\ny = 0.500000\nModo canal = 0\n\nSENSOR 1\nc1 = 10.100000\ne1 = -0.400000\nf1 = 0\nModo = 0\n\nSENSOR 2\nc2 = 10.601250\ne2 = 0.101250\nf2 = 1\nModo = 0\n\nCOMPARA\u00c7\u00c3O DOS REL\u00d3GIOS\n|c1 - c2| = 0.501250\n\n========== R2 - DELTA = 1 ==========\nN\u00e3o foi encontrado nenhum contraexemplo.\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "SFPL",
+      "code_hash": "610f094d08c4c96694e7533881693602",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"maior_desvios-k-pesquisa-binaria-r3-alinea-4\"><code>maior_desvio(S, k)</code> \u2014 pesquisa bin\u00e1ria (R3, al\u00ednea 4)</h3>\n<span class=\"paragraph\">Devolve o menor <marimo-tex class=\"arithmatex\">||(\\delta||)</marimo-tex>, com uma precis\u00e3o escolhida por ti, para o\nqual o BMC at\u00e9 <marimo-tex class=\"arithmatex\">||(k||)</marimo-tex> transi\u00e7\u00f5es n\u00e3o encontra viola\u00e7\u00e3o. O notebook\ncompara-o com o majorante anal\u00edtico deduzido \u00e0 m\u00e3o.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "d0a11a738e6610a47c75e8a34be6f2c7",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "RGSE",
+      "code_hash": "754c1a75b29ce4739a7022f189f577ca",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "========== TESTES R3 ==========\nMaior desvio calculado: 0.895\n[PASSOU] Desvio n\u00e3o negativo\n[PASSOU] Resultado abaixo do majorante anal\u00edtico\n[PASSOU] Resultado seguro at\u00e9 k transi\u00e7\u00f5es\n[PASSOU] Maior precis\u00e3o n\u00e3o aumenta o resultado\n\nTodos os testes R3 passaram!\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "Kclp",
+      "code_hash": "3df3fdf04e5c02285f42101e27637908",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"e_invariantes-inv-prop-r4-alineas-5-e-6\"><code>e_invariante(S, inv, prop)</code> (R4, al\u00edneas 5 e 6)</h3>\n<span class=\"paragraph\">Verifica <marimo-tex class=\"arithmatex\">||(\\mathsf{I}\\rightarrow\\mathsf{inv}||)</marimo-tex>,\n<marimo-tex class=\"arithmatex\">||(\\mathsf{inv}\\land\\mathsf{T}\\rightarrow\\mathsf{inv}'||)</marimo-tex> e\n<marimo-tex class=\"arithmatex\">||(\\mathsf{inv}\\rightarrow\\mathsf{prop}||)</marimo-tex>. Usa-a para os invariantes das\nal\u00edneas 5 e 6.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "emfo",
+      "code_hash": "210f57d30ac037b895403b1acd953fae",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Hstk",
+      "code_hash": "27ba8b09f1e81debc304f9ec71bfdb7e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "========== VERIFICA\u00c7\u00c3O DO INVARIANTE ==========\n[PASSOU] Inicializa\u00e7\u00e3o (I -> inv)\n[PASSOU] Indutividade (inv AND T -> inv')\n[PASSOU] Corre\u00e7\u00e3o (inv -> prop)\n\nResultado final: INVARIANTE V\u00c1LIDO\n[PASSOU] Reconhece um invariante v\u00e1lido\n========== VERIFICA\u00c7\u00c3O DO INVARIANTE ==========\n[FALHOU] Inicializa\u00e7\u00e3o (I -> inv)\n[FALHOU] Indutividade (inv AND T -> inv')\n[PASSOU] Corre\u00e7\u00e3o (inv -> prop)\n\nResultado final: INVARIANTE INV\u00c1LIDO\n[PASSOU] Rejeita um invariante n\u00e3o inicializado\n========== VERIFICA\u00c7\u00c3O DO INVARIANTE ==========\n[PASSOU] Inicializa\u00e7\u00e3o (I -> inv)\n[FALHOU] Indutividade (inv AND T -> inv')\n[PASSOU] Corre\u00e7\u00e3o (inv -> prop)\n\nResultado final: INVARIANTE INV\u00c1LIDO\n[PASSOU] Rejeita um invariante n\u00e3o indutivo\n========== VERIFICA\u00c7\u00c3O DO INVARIANTE ==========\n[PASSOU] Inicializa\u00e7\u00e3o (I -> inv)\n[PASSOU] Indutividade (inv AND T -> inv')\n[FALHOU] Corre\u00e7\u00e3o (inv -> prop)\n\nResultado final: INVARIANTE INV\u00c1LIDO\n[PASSOU] Rejeita um invariante que n\u00e3o implica a propriedade\n\nTodos os testes gerais R4 passaram!\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "nWHF",
+      "code_hash": "08cf6a5798d05b5deb2ff539c73f35df",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "iLit",
+      "code_hash": "3ca98166d6fbaa4fc9f8f72966308117",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ZHCJ",
+      "code_hash": "c06a08f22b88fdd6d4889f2e728b2b15",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ROlb",
+      "code_hash": "a6bf301f809c82a4194e9192f7415bb9",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "========== VERIFICA\u00c7\u00c3O DO INVARIANTE ==========\n[PASSOU] Inicializa\u00e7\u00e3o (I -> inv)\n[PASSOU] Indutividade (inv AND T -> inv')\n[PASSOU] Corre\u00e7\u00e3o (inv -> prop)\n\nResultado final: INVARIANTE V\u00c1LIDO\n[PASSOU] Invariante auxiliar do canal\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "omPW",
+      "code_hash": "e66cb92d294bda26c566190a8c540698",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "N\u00e3o foi encontrado contraexemplo.\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "ZPhN",
+      "code_hash": "2f2a694b87002cdc01adbf8d3f775d77",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "========== VERIFICA\u00c7\u00c3O DO INVARIANTE ==========\n[PASSOU] Inicializa\u00e7\u00e3o (I -> inv)\n[PASSOU] Indutividade (inv AND T -> inv')\n[PASSOU] Corre\u00e7\u00e3o (inv -> prop)\n\nResultado final: INVARIANTE V\u00c1LIDO\nDelta anal\u00edtico: 513/500\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "TqIu",
+      "code_hash": "99d0ddc3ec0cf23410b28041eeeac65e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"recuperacao-r5-alinea-6\">Recupera\u00e7\u00e3o (R5, al\u00ednea 6)</h3>\n<span class=\"paragraph\">A propriedade de recupera\u00e7\u00e3o formulada como <strong>seguran\u00e7a</strong>, com um\nrel\u00f3gio auxiliar <marimo-tex class=\"arithmatex\">||(w||)</marimo-tex>, e o contraexemplo para o limite <marimo-tex class=\"arithmatex\">||(P||)</marimo-tex>.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Vxnm",
+      "code_hash": "2aa2eb6900ec5f563f89051245012b0e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "PZaE",
+      "code_hash": "fb9a9921f6ccb0fae7405b37eeaf99c9",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "[PASSOU] w come\u00e7a em zero\n[PASSOU] Sensor alvo come\u00e7a DESSINC\n[PASSOU] w inicial n\u00e3o \u00e9 negativo\n[PASSOU] w aumenta exatamente tau num passo tempo\n[PASSOU] w mant\u00e9m-se nas restantes transi\u00e7\u00f5es\n[PASSOU] w nunca fica negativo\n[PASSOU] Entrega s\u00f3 permite estado sem perdas\n[PASSOU] Propriedade de recupera\u00e7\u00e3o \u00e9 satisfaz\u00edvel\n\n========== FIM DOS TESTES R5 ==========\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "uxLk",
+      "code_hash": "f944e9a9b715f5931b022319aeaf2328",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "========== R5 - BMC DA RECUPERA\u00c7\u00c3O ==========\nLimite P + dmax: 21/2\nLimite P: 10\nProfundidade BMC: 16\n\n[PASSOU] N\u00e3o foi encontrado contraexemplo para P + dmax.\n\n[PASSOU] Foi encontrado um contraexemplo para o limite P.\n=================================================================\nCONTRAEXEMPLO ENCONTRADO NA PROFUNDIDADE 3\n=================================================================\n\nESTADO 0\n---------------------------------------------\nTransi\u00e7\u00e3o: inicial\nTempo global: 0.000000\n\nMESTRE / CANAL\nx = 0.000000\ny = 0.000000\nModo canal = 0\n\nSENSOR 1\nc1 = 0.000000\ne1 = 0.000000\nf1 = 3\nModo = 1\n\nSENSOR 2\nc2 = 0.000000\ne2 = 0.000000\nf2 = 0\nModo = 0\n\nCOMPARA\u00c7\u00c3O DOS REL\u00d3GIOS\n|c1 - c2| = 0.000000\n\nESTADO 1\n---------------------------------------------\nTransi\u00e7\u00e3o: tempo\nTau: 10.000000\nTempo global: 10.000000\n\nMESTRE / CANAL\nx = 10.000000\ny = 0.000000\nModo canal = 0\n\nSENSOR 1\nc1 = 10.000000\ne1 = 0.000000\nf1 = 3\nModo = 1\n\nSENSOR 2\nc2 = 10.000000\ne2 = 0.000000\nf2 = 0\nModo = 0\n\nCOMPARA\u00c7\u00c3O DOS REL\u00d3GIOS\n|c1 - c2| = 0.000000\n\nESTADO 2\n---------------------------------------------\nTransi\u00e7\u00e3o: envia\nTempo global: 10.000000\n\nMESTRE / CANAL\nx = 0.000000\ny = 0.000000\nModo canal = 1\n\nSENSOR 1\nc1 = 10.000000\ne1 = 0.000000\nf1 = 3\nModo = 1\n\nSENSOR 2\nc2 = 10.000000\ne2 = 0.000000\nf2 = 0\nModo = 0\n\nCOMPARA\u00c7\u00c3O DOS REL\u00d3GIOS\n|c1 - c2| = 0.000000\n\nESTADO 3\n---------------------------------------------\nTransi\u00e7\u00e3o: tempo\nTau: 0.500000\nTempo global: 10.500000\n\nMESTRE / CANAL\nx = 0.500000\ny = 0.500000\nModo canal = 1\n\nSENSOR 1\nc1 = 10.500000\ne1 = 0.000000\nf1 = 3\nModo = 1\n\nSENSOR 2\nc2 = 10.500000\ne2 = 0.000000\nf2 = 0\nModo = 0\n\nCOMPARA\u00c7\u00c3O DOS REL\u00d3GIOS\n|c1 - c2| = 0.000000\n\n========== FIM DO BMC R5 ==========\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "RCvh",
+      "code_hash": "dd05272b1533802176f732cf22ffe6d0",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"chats-de-ai-utilizados\">Chats de AI utilizados:</h2>\n<ul>\n<li><a href=\"https://chatgpt.com/share/6b354579-e350-83eb-b32f-68adb15b984c\" rel=\"noopener noreferrer\" target=\"_blank\">https://chatgpt.com/share/6b354579-e350-83eb-b32f-68adb15b984c</a></li>\n<li><a href=\"https://chatgpt.com/share/6b354593-2450-83eb-96f3-2656c9497d62\" rel=\"noopener noreferrer\" target=\"_blank\">https://chatgpt.com/share/6b354593-2450-83eb-96f3-2656c9497d62</a></li>\n<li><a href=\"https://chatgpt.com/share/6b3545d5-b030-83eb-8ffd-081a98abeb40\" rel=\"noopener noreferrer\" target=\"_blank\">https://chatgpt.com/share/6b3545d5-b030-83eb-8ffd-081a98abeb40</a></li>\n<li><a href=\"https://chatgpt.com/share/6b3545df-b950-83eb-b924-e972aa06ff41\" rel=\"noopener noreferrer\" target=\"_blank\">https://chatgpt.com/share/6b3545df-b950-83eb-b924-e972aa06ff41</a></li>\n<li><a href=\"https://chatgpt.com/share/6b3545e9-312c-83eb-af4a-3355a236c01a\" rel=\"noopener noreferrer\" target=\"_blank\">https://chatgpt.com/share/6b3545e9-312c-83eb-af4a-3355a236c01a</a></li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    }
+  ]
+}
